@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANTI dropshipper — Ontmasker overpriced producten</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    :root {
+      --bg:     #07090c;
+      --bg-s:   #0c1018;
+      --bg-e:   #111722;
+      --bg-c:   #0e131a;
+      --b1:     #182030;
+      --b2:     #1e2a3a;
+      --b3:     #2a3a50;
+      --t1:     #dde6f0;
+      --t2:     #6a7e94;
+      --t3:     #2e3f52;
+      --red:    #e8390e;
+      --orange: #f97316;
+      --green:  #10d98a;
+      --cyan:   #22d3ee;
+      --glow-red:   0 0 24px rgba(232,57,14,.3);
+      --glow-green: 0 0 20px rgba(16,217,138,.25);
+      --f-d: 'Syne', sans-serif;
+      --f-m: 'JetBrains Mono', monospace;
+      --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 22px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      background: var(--bg); color: var(--t1);
+      font-family: var(--f-m); font-size: 13px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.017) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.017) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+    /* HEADER */
+    .header {
+      position: sticky; top: 0; z-index: 200; padding: 14px 0;
+      background: rgba(7,9,12,.82); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--b1);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--f-d); font-weight: 800; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; transition: opacity .2s; }
+    .logo:hover { opacity: .75; }
+    .logo-sym { width: 30px; height: 30px; border-radius: 7px; background: var(--red); display: grid; place-items: center; font-size: 15px; color: #fff; flex-shrink: 0; }
+    .logo-b { color: var(--red); }
+    .nav { display: flex; gap: 36px; }
+    .nav a { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--t2); transition: color .2s; }
+    .nav a:hover { color: var(--t1); }
+    .socials { display: flex; gap: 10px; }
+    .socials a { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--t3); padding: 4px 10px; border: 1px solid var(--b1); border-radius: 5px; transition: color .2s, border-color .2s; }
+    .socials a:hover { color: var(--t1); border-color: var(--b2); }
+
+    /* HERO */
+    .hero { padding: 100px 0 72px; display: flex; flex-direction: column; gap: 28px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--t2); background: var(--bg-s); border: 1px solid var(--b2); border-radius: 100px; padding: 5px 14px; width: fit-content; }
+    .dot-live { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; animation: blink 2.2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+    .hero-h1 { font-family: var(--f-d); font-weight: 800; font-size: clamp(54px, 9.5vw, 108px); line-height: .9; letter-spacing: -.02em; text-transform: uppercase; color: var(--t1); }
+    .hero-h1 .strike { position: relative; display: inline-block; color: var(--red); }
+    .hero-h1 .strike::after { content: ''; position: absolute; left: -2px; right: -2px; top: 50%; height: 5px; margin-top: -2px; background: var(--red); opacity: .7; transform: rotate(-1.5deg); }
+    .hero-sub { max-width: 500px; color: var(--t2); font-size: 13px; line-height: 1.8; }
+    .hero-stats { display: flex; align-items: center; gap: 40px; margin-top: 8px; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; gap: 2px; }
+    .stat-n { font-family: var(--f-d); font-weight: 800; font-size: 28px; line-height: 1; color: var(--t1); }
+    .stat-l { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+    .stat-sep { width: 1px; height: 34px; background: var(--b2); }
+
+    /* TOOL */
+    .tool { padding: 48px 0 96px; display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: start; }
+    .upload-col { display: flex; flex-direction: column; gap: 12px; }
+
+    /* DROP ZONE */
+    .drop-zone { position: relative; background: var(--bg-c); border: 1.5px dashed var(--b2); border-radius: var(--r-xl); min-height: 240px; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; outline: none; transition: border-color .2s, background .2s; }
+    .drop-zone:hover, .drop-zone:focus-visible { border-color: var(--b3); background: var(--bg-e); }
+    .drop-zone.dragover { border-color: var(--cyan); background: rgba(34,211,238,.04); }
+    .drop-zone.has-file { border-style: solid; border-color: var(--b2); }
+    .dz-default { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px; text-align: center; pointer-events: none; }
+    .dz-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--bg-e); border: 1px solid var(--b2); display: grid; place-items: center; color: var(--t3); transition: color .2s; }
+    .drop-zone:hover .dz-icon { color: var(--cyan); }
+    .dz-title { font-size: 13px; font-weight: 500; color: var(--t2); }
+    .dz-hint  { font-size: 11px; color: var(--t3); }
+    .dz-preview { display: none; flex-direction: column; align-items: center; gap: 10px; padding: 24px; text-align: center; pointer-events: none; width: 100%; }
+    .has-file .dz-default { display: none; }
+    .has-file .dz-preview { display: flex; }
+    .preview-img { width: 130px; height: 130px; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--b2); }
+    .preview-name { font-size: 11px; color: var(--t3); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .preview-change { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(34,211,238,.25); padding: 3px 10px; border-radius: 100px; pointer-events: all; cursor: pointer; }
+    .scan-overlay { position: absolute; inset: 0; pointer-events: none; display: none; overflow: hidden; border-radius: var(--r-xl); }
+    .scanning .scan-overlay { display: block; }
+    .scan-line { position: absolute; left: 0; right: 0; height: 3px; top: 0; background: linear-gradient(90deg, transparent, var(--red), var(--orange), var(--red), transparent); box-shadow: 0 0 16px 4px rgba(232,57,14,.6); animation: scan 1.2s ease-in-out infinite; }
+    .scan-corners::before, .scan-corners::after { content: ''; position: absolute; width: 20px; height: 20px; border-color: var(--red); border-style: solid; }
+    .scan-corners::before { top: 16px; left: 16px; border-width: 2px 0 0 2px; }
+    .scan-corners::after  { bottom: 16px; right: 16px; border-width: 0 2px 2px 0; }
+    @keyframes scan { 0%{ top:0; opacity:1; } 85%{ opacity:1; } 100%{ top:100%; opacity:0; } }
+    .file-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+
+    /* BUTTON */
+    .btn-analyze { width: 100%; padding: 16px 24px; background: var(--red); color: #fff; border-radius: var(--r-md); font-family: var(--f-d); font-weight: 700; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background .2s, transform .15s var(--ease), box-shadow .2s; position: relative; overflow: hidden; }
+    .btn-analyze::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 55%); opacity: 0; transition: opacity .2s; }
+    .btn-analyze:hover { background: #d62f08; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(232,57,14,.4); }
+    .btn-analyze:hover::before { opacity: 1; }
+    .btn-analyze:active { transform: translateY(0); box-shadow: none; }
+    .btn-analyze:disabled { opacity: .45; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+    .btn-spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; animation: spin .7s linear infinite; display: none; flex-shrink: 0; }
+    .loading .btn-spinner { display: block; }
+    .loading .btn-ico { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .tool-note { font-size: 11px; color: var(--t3); text-align: center; line-height: 1.6; }
+    .inline-err { font-size: 11px; color: var(--red); text-align: center; margin-top: -4px; animation: revealUp .25s var(--ease); }
+
+    /* RESULTS PANEL */
+    .results-panel { background: var(--bg-c); border: 1px solid var(--b1); border-radius: var(--r-xl); min-height: 400px; display: flex; flex-direction: column; }
+    .results-empty { margin: auto; padding: 48px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .results-empty-sym { font-size: 36px; color: var(--t3); font-family: var(--f-d); }
+    .results-empty p { font-size: 12px; color: var(--t3); max-width: 240px; }
+
+    /* SKELETON */
+    .skeleton { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .sk { border-radius: 5px; background: linear-gradient(90deg,var(--bg-s) 25%,var(--bg-e) 50%,var(--bg-s) 75%); background-size: 300% 100%; animation: shimmer 1.3s ease-in-out infinite; }
+    @keyframes shimmer { 0%{ background-position: 200% 0; } 100%{ background-position: -200% 0; } }
+
+    /* RESULT CARD */
+    @keyframes revealUp { from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+    .result-card { border-radius: var(--r-xl); overflow: hidden; animation: revealUp .5s var(--ease) both; }
+    .rc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px 16px; border-bottom: 1px solid var(--b1); background: var(--bg-e); }
+    .rc-name { font-family: var(--f-d); font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: .04em; color: var(--t1); line-height: 1.2; }
+    .rc-conf { font-size: 10px; color: var(--t3); letter-spacing: .1em; margin-top: 4px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 100px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+    .badge-drop { background: rgba(232,57,14,.12); color: var(--red); border: 1px solid rgba(232,57,14,.3); box-shadow: var(--glow-red); }
+    .badge-ok   { background: rgba(16,217,138,.1); color: var(--green); border: 1px solid rgba(16,217,138,.28); box-shadow: var(--glow-green); }
+
+    .rc-body { padding: 20px 22px; display: grid; grid-template-columns: 130px 1fr; gap: 20px; background: var(--bg-c); }
+    .rc-img { width: 130px; height: 130px; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--b1); }
+    .rc-data { display: flex; flex-direction: column; gap: 10px; }
+
+    .markup-bar-wrap { background: var(--bg-e); border: 1px solid var(--b1); border-radius: var(--r-md); padding: 12px 14px; }
+    .markup-bar-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .markup-bar-lbl { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+    .markup-bar-val { font-family: var(--f-d); font-weight: 700; font-size: 18px; color: var(--orange); }
+    .markup-track { height: 6px; border-radius: 3px; background: var(--b1); overflow: hidden; }
+    .markup-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--green), var(--orange), var(--red)); transition: width .9s var(--ease); }
+    .rc-guarantee { font-size: 11px; color: var(--t2); line-height: 1.6; padding: 10px 14px; background: var(--bg-e); border: 1px solid var(--b1); border-radius: var(--r-md); }
+
+    /* PLATFORM TABLE */
+    .plat-section { background: var(--bg-c); border-top: 1px solid var(--b1); padding: 18px 22px 22px; }
+    .plat-title { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--t3); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .plat-title::after { content: ''; flex: 1; height: 1px; background: var(--b1); }
+
+    .plat-divider { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--t3); display: flex; align-items: center; gap: 8px; padding: 8px 0 4px; }
+    .plat-divider::before, .plat-divider::after { content: ''; flex: 1; height: 1px; background: var(--b1); }
+
+    .plat-list { display: flex; flex-direction: column; gap: 5px; }
+    .plat-row {
+      display: grid; grid-template-columns: 1fr 90px 110px 96px;
+      align-items: center; gap: 10px; padding: 10px 14px;
+      border-radius: var(--r-md); border: 1px solid var(--b1); background: var(--bg-e);
+      transition: border-color .18s, background .18s;
+    }
+    .plat-row.source { border-left: 2px solid rgba(16,217,138,.5); }
+    .plat-row.retail { border-left: 2px solid rgba(232,57,14,.45); }
+    .plat-row:hover { border-color: var(--b3); background: var(--bg-s); }
+
+    .plat-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .plat-logo { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--b2); display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
+    .plat-meta { min-width: 0; }
+    .plat-name { font-size: 12px; font-weight: 500; color: var(--t1); white-space: nowrap; }
+    .plat-tag  { font-size: 10px; color: var(--t3); }
+
+    .plat-price { font-family: var(--f-d); font-weight: 700; font-size: 16px; white-space: nowrap; text-align: right; }
+    .plat-price.cheap  { color: var(--green); }
+    .plat-price.pricey { color: var(--red); }
+
+    .plat-diff { font-size: 11px; padding: 3px 9px; border-radius: 100px; text-align: center; white-space: nowrap; }
+    .plat-diff.d-low  { background: rgba(16,217,138,.1); color: var(--green); border: 1px solid rgba(16,217,138,.2); }
+    .plat-diff.d-high { background: rgba(232,57,14,.1);  color: var(--red);   border: 1px solid rgba(232,57,14,.2); }
+    .plat-diff.d-mid  { background: rgba(249,115,22,.1); color: var(--orange);border: 1px solid rgba(249,115,22,.2); }
+
+    .plat-link { display: inline-flex; align-items: center; gap: 5px; justify-content: flex-end; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(34,211,238,.18); padding: 5px 11px; border-radius: 100px; white-space: nowrap; transition: background .18s, border-color .18s; }
+    .plat-link:hover { background: rgba(34,211,238,.08); border-color: rgba(34,211,238,.4); }
+
+    /* HOW */
+    .how { padding: 80px 0; border-top: 1px solid var(--b1); }
+    .section-label { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--t3); margin-bottom: 14px; }
+    .section-h2 { font-family: var(--f-d); font-weight: 800; font-size: clamp(28px,4.5vw,48px); line-height: .95; text-transform: uppercase; letter-spacing: .01em; color: var(--t1); margin-bottom: 40px; }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .step { background: var(--bg-c); border: 1px solid var(--b1); border-radius: var(--r-lg); padding: 22px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, transform .2s var(--ease); }
+    .step:hover { border-color: var(--b3); transform: translateY(-4px); }
+    .step-n { font-family: var(--f-d); font-size: 52px; font-weight: 800; color: var(--b2); line-height: 1; letter-spacing: -.03em; }
+    .step-h { font-family: var(--f-d); font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--t1); }
+    .step-p { font-size: 12px; color: var(--t2); line-height: 1.7; }
+
+    /* DEALS */
+    .deals { padding: 80px 0; border-top: 1px solid var(--b1); }
+    .deals-head { margin-bottom: 36px; }
+    .deals-sub { font-size: 12px; color: var(--t2); margin-top: 6px; }
+    .deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 14px; }
+    .deals-empty { grid-column: 1/-1; padding: 48px 24px; background: var(--bg-c); border: 1.5px dashed var(--b1); border-radius: var(--r-lg); text-align: center; color: var(--t3); font-size: 12px; }
+    .deal-card { background: var(--bg-c); border: 1px solid var(--b2); border-radius: var(--r-lg); overflow: hidden; display: flex; flex-direction: column; position: relative; transition: transform .2s var(--ease), border-color .2s, box-shadow .2s; animation: revealUp .4s var(--ease) both; }
+    .deal-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--red), var(--orange)); }
+    .deal-card:hover { transform: translateY(-5px); border-color: rgba(249,115,22,.4); box-shadow: 0 16px 40px rgba(0,0,0,.6); }
+    .deal-img { width: 100%; height: 150px; object-fit: cover; background: var(--bg-e); display: block; }
+    .deal-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .deal-name { font-family: var(--f-d); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--t1); line-height: 1.2; }
+    .deal-prices { display: flex; align-items: baseline; gap: 10px; }
+    .deal-ali  { font-family: var(--f-d); font-size: 22px; font-weight: 700; color: var(--green); }
+    .deal-shop { font-size: 12px; color: var(--t3); text-decoration: line-through; }
+    .deal-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .deal-link { font-size: 10px; color: var(--cyan); letter-spacing: .06em; text-transform: uppercase; border: 1px solid rgba(34,211,238,.2); padding: 3px 9px; border-radius: 100px; transition: background .18s; }
+    .deal-link:hover { background: rgba(34,211,238,.08); }
+    .deal-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; width: fit-content; background: rgba(249,115,22,.1); color: var(--orange); border: 1px solid rgba(249,115,22,.25); border-radius: 100px; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-top: auto; }
+
+    /* FOOTER */
+    .footer { border-top: 1px solid var(--b1); padding: 36px 0; margin-top: 20px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-logo { font-family: var(--f-d); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--t2); }
+    .footer-note { font-size: 11px; color: var(--t3); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .tool { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2,1fr); }
+      .nav { gap: 22px; }
+      .plat-row { grid-template-columns: 1fr 80px 96px; }
+      .plat-diff { display: none; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 18px; }
+      .hero-h1 { font-size: 52px; }
+      .hero-stats { gap: 24px; }
+      .stat-sep { display: none; }
+      .steps { grid-template-columns: 1fr; }
+      .rc-body { grid-template-columns: 1fr; }
+      .rc-img { width: 100%; height: 180px; }
+      .plat-row { grid-template-columns: 1fr 80px 90px; }
+      .socials { display: none; }
+      .nav { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="wrap">
+      <div class="header-inner">
+        <a href="#" class="logo">
+          <span class="logo-sym">⊘</span>
+          <span>ANTI</span><span class="logo-b">dropper</span>
+        </a>
+        <nav class="nav">
+          <a href="#tool">Tool</a>
+          <a href="#deals">Deals</a>
+          <a href="#how">Hoe werkt het?</a>
+        </nav>
+        <div class="socials">
+          <a href="#">IG</a><a href="#">TT</a><a href="#">YT</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <section class="hero">
+      <div class="hero-tag">
+        <span class="dot-live"></span>
+        Analyse engine actief — 5 platforms vergeleken
+      </div>
+      <h1 class="hero-h1">
+        Ontmasker<br>
+        <span class="strike">overpriced</span><br>
+        producten.
+      </h1>
+      <p class="hero-sub">
+        Upload een productafbeelding. Wij vergelijken AliExpress, Alibaba, Temu,
+        Amazon NL en Bol.com — met directe links om het product zelf te vinden.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">12.4K</span><span class="stat-l">Gescand</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-n">€2.1M</span><span class="stat-l">Bespaard</span></div>
+        <div class="stat-sep"></div>
+        <div class="stat"><span class="stat-n">5</span><span class="stat-l">Platforms</span></div>
+      </div>
+    </section>
+
+    <section class="tool" id="tool">
+      <div class="upload-col">
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Sleep of klik om een productafbeelding te kiezen">
+          <div class="dz-default">
+            <div class="dz-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <p class="dz-title">Sleep afbeelding hier</p>
+            <p class="dz-hint">of klik om te bladeren — JPG · PNG · WEBP</p>
+          </div>
+          <div class="dz-preview">
+            <img class="preview-img" id="previewImg" src="" alt="Preview" />
+            <p class="preview-name" id="previewName"></p>
+            <span class="preview-change" id="changeBtn">↩ Andere afbeelding</span>
+          </div>
+          <div class="scan-overlay">
+            <div class="scan-line"></div>
+            <div class="scan-corners"></div>
+          </div>
+          <input type="file" accept="image/*" class="file-input" id="fileInput" tabindex="-1" aria-hidden="true" />
+        </div>
+
+        <button class="btn-analyze" id="analyzeBtn" onclick="handleAnalyze()">
+          <span class="btn-spinner"></span>
+          <span class="btn-ico">⊕</span>
+          <span id="btnLabel">Analyseer product</span>
+        </button>
+        <div id="errMsg"></div>
+        <p class="tool-note">⚡ Alle resultaten zijn indicatief en gesimuleerd.</p>
+      </div>
+
+      <div class="results-panel" id="resultsPanel" aria-live="polite">
+        <div class="results-empty" id="emptyState">
+          <div class="results-empty-sym">◈</div>
+          <p>Kies een afbeelding en klik op analyseren om resultaten te zien.</p>
+        </div>
+        <div id="resultsOut" hidden></div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <p class="section-label">// hoe het werkt</p>
+      <h2 class="section-h2">Vier stappen.<br>Eén conclusie.</h2>
+      <div class="steps">
+        <article class="step">
+          <span class="step-n">01</span>
+          <h3 class="step-h">Upload</h3>
+          <p class="step-p">Maak een foto of screenshot van een product dat je verdacht vindt.</p>
+        </article>
+        <article class="step">
+          <span class="step-n">02</span>
+          <h3 class="step-h">Scan</h3>
+          <p class="step-p">Het systeem herkent het product en zoekt prijzen op 5 platforms tegelijk.</p>
+        </article>
+        <article class="step">
+          <span class="step-n">03</span>
+          <h3 class="step-h">Vergelijk</h3>
+          <p class="step-p">We tonen bronprijzen naast retailprijzen — met directe zoeklinks per platform.</p>
+        </article>
+        <article class="step">
+          <span class="step-n">04</span>
+          <h3 class="step-h">Bespaar</h3>
+          <p class="step-p">Koop direct bij de bron of weet tenminste wat je product werkelijk waard is.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="deals" id="deals">
+      <div class="deals-head">
+        <p class="section-label">// automatisch uitgelicht</p>
+        <h2 class="section-h2">🔥 Extreme<br>deals</h2>
+        <p class="deals-sub">Producten met meer dan 80% prijsverschil worden hier automatisch toegevoegd.</p>
+      </div>
+      <div class="deals-grid" id="dealsGrid">
+        <div class="deals-empty" id="dealsEmpty">Nog geen deals gevonden. Analyseer een product om te beginnen.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <span class="footer-logo">⊘ ANTI dropshipper</span>
+        <p class="footer-note">Alle data is gesimuleerd. Proof-of-concept — geen echte API's.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+
+    /* CONFIG */
+    const CFG = {
+      delay: 1500,
+      dropThresh: 70,
+      dealThresh: 80,
+      products: [
+        'Draadloze Oordopjes Pro','LED Bureaulamp USB-C','Bluetooth Mini Speaker',
+        'Fitness Smartwatch','Draadloze Oplader Pad','Pocket Mini Projector',
+        'Elektrische Tandenborstel','Verstelbare Laptopstandaard',
+        'RGB Gaming Muis','Magnetische Telefoonhouder',
+        'Opvouwbare Drone Camera','Smart LED Strip RGB',
+      ],
+    };
+
+    /* PLATFORM DEFINITIONS */
+    const PLATS = [
+      { id:'aliexpress', name:'AliExpress', tag:'Bron',   icon:'🟠', kind:'source', url: q => `https://www.aliexpress.com/wholesale?SearchText=${enc(q)}` },
+      { id:'alibaba',    name:'Alibaba',    tag:'Bron',   icon:'🟡', kind:'source', url: q => `https://www.alibaba.com/trade/search?SearchText=${enc(q)}` },
+      { id:'temu',       name:'Temu',       tag:'Bron',   icon:'🔵', kind:'source', url: q => `https://www.temu.com/search_result.html?search_key=${enc(q)}` },
+      { id:'amazon',     name:'Amazon NL',  tag:'Retail', icon:'⬛', kind:'retail', url: q => `https://www.amazon.nl/s?k=${enc(q)}` },
+      { id:'bol',        name:'Bol.com',    tag:'Retail', icon:'🔴', kind:'retail', url: q => `https://www.bol.com/nl/nl/s/?searchtext=${enc(q)}` },
+    ];
+
+    /* UTILS */
+    const $ = id => document.getElementById(id);
+    const rand = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+    const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+    const eur  = n => `€${n.toFixed(2).replace('.',',')}`;
+    const enc  = s => encodeURIComponent(s);
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+
+    function readFile(file) {
+      return new Promise((res,rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = () => rej(new Error('Lezen mislukt'));
+        r.readAsDataURL(file);
+      });
+    }
+
+    /* SIMULATE PRICES */
+    function simulate(imageUrl) {
+      const base    = rand(3, 20);
+      const prices  = {
+        aliexpress: base + rand(0, 5),
+        alibaba:    base + rand(0, 3),
+        temu:       base + rand(0, 7),
+        amazon:     base + rand(22, 105),
+        bol:        base + rand(18, 98),
+      };
+      const cheapest = Math.min(prices.aliexpress, prices.alibaba, prices.temu);
+      const priciest = Math.max(prices.amazon, prices.bol);
+      const diff     = priciest - cheapest;
+      const pct      = Math.round((diff / priciest) * 100);
+
+      return {
+        name: pick(CFG.products), imageUrl,
+        prices, cheapest, priciest, diff, pct,
+        isDropship: pct >= CFG.dropThresh,
+        guarantee:  pct >= CFG.dropThresh
+          ? '⚠ Lage garantie verwacht — typisch dropshipping kwaliteit'
+          : '✓ Gangbaar product — standaard retourrechten van toepassing',
+      };
+    }
+
+    /* DIFF BADGE */
+    function diffBadge(price, cheapest, kind) {
+      const d = price - cheapest;
+      if (d <= 0.5) return `<span class="plat-diff d-low">Goedkoopst</span>`;
+      if (kind === 'source') return `<span class="plat-diff d-mid">+${eur(d)}</span>`;
+      return `<span class="plat-diff d-high">+${eur(d)} meer</span>`;
+    }
+
+    /* RENDER RESULT */
+    function renderResult(p) {
+      const sourcePlatRows = PLATS.filter(pl => pl.kind==='source').map(pl => `
+        <div class="plat-row source">
+          <div class="plat-id">
+            <div class="plat-logo">${pl.icon}</div>
+            <div class="plat-meta">
+              <div class="plat-name">${pl.name}</div>
+              <div class="plat-tag">${pl.tag}</div>
+            </div>
+          </div>
+          <span class="plat-price cheap">${eur(p.prices[pl.id])}</span>
+          ${diffBadge(p.prices[pl.id], p.cheapest, pl.kind)}
+          <a class="plat-link" href="${pl.url(p.name)}" target="_blank" rel="noopener noreferrer">Zoeken →</a>
+        </div>`).join('');
+
+      const retailPlatRows = PLATS.filter(pl => pl.kind==='retail').map(pl => `
+        <div class="plat-row retail">
+          <div class="plat-id">
+            <div class="plat-logo">${pl.icon}</div>
+            <div class="plat-meta">
+              <div class="plat-name">${pl.name}</div>
+              <div class="plat-tag">${pl.tag}</div>
+            </div>
+          </div>
+          <span class="plat-price pricey">${eur(p.prices[pl.id])}</span>
+          ${diffBadge(p.prices[pl.id], p.cheapest, pl.kind)}
+          <a class="plat-link" href="${pl.url(p.name)}" target="_blank" rel="noopener noreferrer">Zoeken →</a>
+        </div>`).join('');
+
+      return `
+        <div class="result-card">
+          <div class="rc-header">
+            <div>
+              <p class="rc-name">${p.name}</p>
+              <p class="rc-conf">Gesimuleerde analyse — indicatief resultaat</p>
+            </div>
+            <span class="badge ${p.isDropship ? 'badge-drop':'badge-ok'}">
+              ${p.isDropship ? '⚠ Dropshipping' : '✓ Normaal product'}
+            </span>
+          </div>
+          <div class="rc-body">
+            <img class="rc-img" src="${p.imageUrl}" alt="${p.name}" />
+            <div class="rc-data">
+              <div class="markup-bar-wrap">
+                <div class="markup-bar-top">
+                  <span class="markup-bar-lbl">Max prijsverschil bron vs retail</span>
+                  <span class="markup-bar-val" id="diffLbl">—</span>
+                </div>
+                <div class="markup-track"><div class="markup-fill" id="mfill" style="width:0%"></div></div>
+              </div>
+              <div class="rc-guarantee">${p.guarantee}</div>
+            </div>
+          </div>
+          <div class="plat-section">
+            <div class="plat-title">Prijsvergelijking per platform</div>
+            <div class="plat-list">
+              <div class="plat-divider">Bronprijzen</div>
+              ${sourcePlatRows}
+              <div class="plat-divider">Retailprijzen</div>
+              ${retailPlatRows}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderSkeleton() {
+      const rows = Array(5).fill(`<div class="sk" style="height:52px;border-radius:10px"></div>`).join('');
+      return `<div class="skeleton">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div class="sk" style="height:22px;width:48%"></div>
+          <div class="sk" style="height:26px;width:26%;border-radius:100px"></div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:4px">
+          <div class="sk" style="width:130px;height:130px;border-radius:10px;flex-shrink:0"></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding-top:4px">
+            <div class="sk" style="height:50px"></div>
+            <div class="sk" style="height:38px"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">${rows}</div>
+      </div>`;
+    }
+
+    function renderDealCard(p) {
+      const links = PLATS.filter(pl => pl.kind==='source')
+        .map(pl => `<a class="deal-link" href="${pl.url(p.name)}" target="_blank" rel="noopener">${pl.name}</a>`)
+        .join('');
+      return `
+        <article class="deal-card">
+          <img class="deal-img" src="${p.imageUrl}" alt="${p.name}" />
+          <div class="deal-body">
+            <h3 class="deal-name">${p.name}</h3>
+            <div class="deal-prices">
+              <span class="deal-ali">${eur(p.cheapest)}</span>
+              <span class="deal-shop">${eur(p.priciest)}</span>
+            </div>
+            <div class="deal-links">${links}</div>
+            <span class="deal-badge">🔥 ${p.pct}% meer betaald in retail</span>
+          </div>
+        </article>`;
+    }
+
+    /* STATE */
+    let currentFile = null;
+
+    /* UI HELPERS */
+    function setLoading(on) {
+      const btn = $('analyzeBtn');
+      btn.disabled = on;
+      btn.classList.toggle('loading', on);
+      $('btnLabel').textContent = on ? 'Analyseren…' : 'Analyseer product';
+      $('dropZone').classList.toggle('scanning', on);
+    }
+
+    function showError(msg) {
+      $('errMsg').innerHTML = msg ? `<p class="inline-err">${msg}</p>` : '';
+      if (msg) setTimeout(() => { $('errMsg').innerHTML=''; }, 4000);
+    }
+
+    function applyFile(file) {
+      currentFile = file;
+      $('previewImg').src = URL.createObjectURL(file);
+      $('previewName').textContent = file.name;
+      $('dropZone').classList.add('has-file');
+      showError('');
+    }
+
+    function syncInput(file) {
+      try { const dt = new DataTransfer(); dt.items.add(file); $('fileInput').files = dt.files; } catch(e){}
+      applyFile(file);
+    }
+
+    /* MAIN */
+    async function handleAnalyze() {
+      const file = $('fileInput').files[0] || currentFile;
+      if (!file) { showError('Upload eerst een afbeelding.'); return; }
+      if (!file.type.startsWith('image/')) { showError('Kies een geldig afbeeldingsbestand.'); return; }
+
+      setLoading(true);
+      $('emptyState').hidden = true;
+      $('resultsOut').hidden = false;
+      $('resultsOut').innerHTML = renderSkeleton();
+
+      try {
+        const imageUrl = await readFile(file);
+        await wait(CFG.delay);
+        const p = simulate(imageUrl);
+
+        $('resultsOut').innerHTML = renderResult(p);
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const fill = $('mfill'), lbl = $('diffLbl');
+          if (fill) fill.style.width = Math.min(p.pct, 100) + '%';
+          if (lbl)  lbl.textContent  = `${eur(p.diff)} verschil (${p.pct}%)`;
+        }));
+
+        if (p.pct >= CFG.dealThresh) addDeal(p);
+
+      } catch(err) {
+        showError('Er ging iets mis. Probeer het opnieuw.');
+        $('emptyState').hidden = false;
+        $('resultsOut').hidden = true;
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function addDeal(p) {
+      const e = $('dealsEmpty');
+      if (e) e.remove();
+      const w = document.createElement('div');
+      w.innerHTML = renderDealCard(p);
+      $('dealsGrid').appendChild(w.firstElementChild);
+      setTimeout(() => $('deals').scrollIntoView({ behavior:'smooth', block:'nearest' }), 700);
+    }
+
+    /* DROP ZONE */
+    function initDropZone() {
+      const dz = $('dropZone'), inp = $('fileInput');
+      dz.addEventListener('click', e => { if (e.target !== $('changeBtn')) inp.click(); });
+      $('changeBtn').addEventListener('click', e => {
+        e.stopPropagation();
+        dz.classList.remove('has-file');
+        currentFile = null; inp.value = ''; $('previewImg').src = '';
+      });
+      dz.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); inp.click(); } });
+      dz.addEventListener('dragover',  e => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault(); dz.classList.remove('dragover');
+        const f = e.dataTransfer.files[0];
+        if (f && f.type.startsWith('image/')) syncInput(f);
+        else showError('Sleep een geldig afbeeldingsbestand.');
+      });
+      inp.addEventListener('change', () => { if (inp.files[0]) applyFile(inp.files[0]); });
+    }
+
+    document.addEventListener('DOMContentLoaded', initDropZone);
+  </script>
+</body>
+</html>
